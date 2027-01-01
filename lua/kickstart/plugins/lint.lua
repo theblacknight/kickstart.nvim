@@ -9,6 +9,10 @@ return {
         markdown = { 'markdownlint' },
       }
 
+      -- Don't flag long lines: after/ftplugin/markdown.lua wraps prose at 80 as you type, and what
+      -- is left over (tables, URLs, headings) can't be wrapped anyway.
+      lint.linters.markdownlint.args = { '--disable', 'MD013', '--stdin' }
+
       -- To allow other plugins to add linters to require('lint').linters_by_ft,
       -- instead set linters_by_ft like this:
       -- lint.linters_by_ft = lint.linters_by_ft or {}
